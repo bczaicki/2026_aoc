@@ -1,18 +1,18 @@
 # Advent of Code 2026 — Python
 
-Requires [uv](https://docs.astral.sh/uv/) (`brew install uv`). The first `make` command creates `.venv` with pytest and ruff.
+Requires [uv](https://docs.astral.sh/uv/) (`brew install uv`). The first `uv run` creates `.venv` with pytest and ruff.
 
 ## Daily workflow
 
 ```sh
-make new DAY=3     # creates days/day03/, downloads input.txt
+uv run aoc new 3     # creates days/day03/, downloads input.txt
 # 1. paste the puzzle's example into EXAMPLE in days/day03/test_solution.py
 # 2. set the expected answer in the parametrize table
-make test DAY=3    # red -> write part1 -> green
-make run DAY=3     # answers (and timing) for your real input
+uv run aoc test 3    # red -> write part1 -> green
+uv run aoc run 3     # answers (and timing) for your real input
 ```
 
-`DAY` defaults to today's date, so during December `make new`, `make test`, `make run` work on their own.
+The day defaults to today's date, so during December `uv run aoc new`, `aoc test`, `aoc run` work on their own.
 
 Each day is a package under `days/`:
 
@@ -23,7 +23,7 @@ Each day is a package under `days/`:
 | `input.txt`        | your puzzle input (gitignored)                        |
 
 Tests are skipped until you fill in the example and expected answer.
-Run one test: `uv run pytest -v days/day03 -k part2`. Run on another file: `uv run python -m days.day03.solution other.txt`.
+Extra args pass through: `uv run aoc test 3 -k part2`, `uv run aoc run 3 other.txt`. Also: `aoc test all`, `aoc watch` (needs `brew install entr`), `aoc lint`, `aoc fmt`; see `uv run aoc --help`.
 
 ## Downloading inputs
 
@@ -35,7 +35,7 @@ echo 'YOUR_SESSION_VALUE' > .aoc-session   # gitignored
 ```
 
 Optionally set `AOC_USER_AGENT` to something with your contact info (AoC requests this for automated tools).
-Without a session, `make new` still scaffolds the day and you can paste the input into `input.txt` yourself.
+Without a session, `aoc new` still scaffolds the day and you can paste the input into `input.txt` yourself.
 
 ## Shared helpers — `aoc/`
 

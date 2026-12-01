@@ -8,8 +8,16 @@ dependencies = []
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.8"]
 
-[tool.uv]
-package = false
+[project.scripts]
+aoc = "aoc.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "aoc"
+module-root = ""
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
