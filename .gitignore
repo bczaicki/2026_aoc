@@ -6,7 +6,9 @@ input*.txt
 .aoc-session
 .env
 
-# Build output
-/bin/
-*.test
-*.out
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
