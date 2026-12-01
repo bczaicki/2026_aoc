@@ -2,6 +2,30 @@
 
 Requires [uv](https://docs.astral.sh/uv/) (`brew install uv`). The first `uv run` creates `.venv` with pytest and ruff.
 
+## Focus: skills that carry over to ML
+
+AoC is the practice ground; the goal is fluency in the skills ML work leans on. Solve each day the
+straightforward way first, then ask which of these the puzzle can exercise:
+
+- **Think in arrays, not loops.** Parse grids straight into a NumPy array (`np.array([list(r) for r in lines])`),
+  then use boolean masks, slicing, `np.roll`/shifted views for neighbors, `np.where`, `argwhere`.
+  Rewrite a hot Python loop vectorized and compare the timings `aoc run` prints.
+- **Broadcasting and shapes.** Pairwise distances (`a[:, None] - a[None, :]`), `einsum`, `axis=` reductions.
+  Say each array's shape out loud — the same habit that prevents tensor shape bugs.
+- **Linear algebra.** Systems of equations → `np.linalg.solve`; linear recurrences and "repeat N times"
+  steps → matrix powers; cellular automata (Game of Life–style puzzles) → convolutions
+  (`scipy.signal.convolve2d`), the same op a CNN layer does.
+- **Graphs and search.** BFS/Dijkstra/A* and dynamic programming (Viterbi and beam search are DP and
+  search over sequences); try `networkx` after writing it by hand once.
+- **Optimization.** When a puzzle is "find the best X", frame it as an objective with constraints
+  (integer programming via `scipy.optimize.milp`, or a hand-rolled search) before brute forcing.
+- **Data wrangling.** Messy text → structured records → `Counter`/group-bys; reach for pandas when a
+  puzzle is really a table.
+- **Measure, don't guess.** Profile slow parts (`uv run python -m cProfile -s cumtime -m days.day03.solution`),
+  and keep tests green while refactoring for speed — same loop as tuning a training pipeline.
+
+NumPy and SciPy are installed; add more as you need them: `uv add networkx pandas`.
+
 ## Daily workflow
 
 ```sh
@@ -46,8 +70,10 @@ Without a session, `aoc new` still scaffolds the day and you can paste the input
 
 Add your own as patterns repeat across days (and a test in `aoc/test_aoc.py`).
 
-## Stdlib worth reaching for
+## Toolkit
 
+- **NumPy**: `np.array`, masks, `np.argwhere`, `np.roll`, `np.pad`, `np.cumsum`, `np.einsum`, `np.linalg`
+- **SciPy**: `signal.convolve2d`, `ndimage.label` (connected regions), `optimize`, `sparse.csgraph`
 - `collections`: `Counter`, `defaultdict`, `deque` (BFS)
 - `itertools`: `combinations`, `permutations`, `product`, `pairwise`, `batched`, `accumulate`
 - `functools.cache` for memoized recursion; `heapq` for Dijkstra
