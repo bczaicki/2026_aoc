@@ -1,0 +1,12 @@
+# AoC asks that puzzle inputs not be shared publicly
+input.txt
+input*.txt
+
+# Session cookie for downloading inputs
+.aoc-session
+.env
+
+# Build output
+/bin/
+*.test
+*.out
